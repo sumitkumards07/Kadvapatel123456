@@ -44,6 +44,37 @@
 .legal-section { display: grid; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line); }
 .legal-section h2 { font-size: var(--t-h3); }
 .legal-note { padding: var(--s-5); background: var(--surface); display: grid; gap: var(--s-2); max-width: 68ch; }
+.call-rail { position: fixed; inset: auto 0 0 0; pointer-events: none; z-index: 45; }
+.edge-call {
+  pointer-events: auto; position: fixed; bottom: 24px; z-index: 45; display: inline-flex; align-items: center; gap: 10px;
+  min-height: 46px; padding: 8px 16px; border-radius: 999px; text-decoration: none; font-family: var(--font-text); line-height: 1.15;
+  box-shadow: 0 10px 26px rgba(17, 34, 56, 0.22); transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.edge-call--left { left: 20px; background: var(--p-inv-bg); color: var(--p-inv-ink); border: 1px solid rgba(246, 243, 236, 0.24); }
+.edge-call--right { right: 20px; background: var(--p-accent); color: var(--p-accent-ink); border: 1px solid rgba(246, 243, 236, 0.28); }
+.edge-call__icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(246, 243, 236, 0.14); flex: none; transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+.edge-call__body { display: grid; gap: 1px; }
+.edge-call__eyebrow { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.88; }
+.edge-call__num { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.edge-call__extra { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 500; transition: max-width 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .edge-call:hover, .edge-call:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(17, 34, 56, 0.28); }
+  .edge-call--left:hover, .edge-call--left:focus-visible { background: #1e2f43; }
+  .edge-call--right:hover, .edge-call--right:focus-visible { background: #6f4b0e; }
+  .edge-call:hover .edge-call__icon, .edge-call:focus-visible .edge-call__icon { transform: scale(1.06) rotate(-8deg); }
+  .edge-call:hover .edge-call__extra, .edge-call:focus-visible .edge-call__extra { max-width: 110px; opacity: 1; }
+}
+.edge-call:active { transform: scale(0.97); }
+@media (max-width: 639px) {
+  .edge-call { bottom: 14px; min-height: 44px; padding: 6px 11px; gap: 7px; }
+  .edge-call--left { left: 10px; }
+  .edge-call--right { right: 10px; }
+  .edge-call__icon { width: 24px; height: 24px; }
+  .edge-call__eyebrow { font-size: 10px; }
+  .edge-call__num { font-size: 12.5px; }
+  .edge-call__extra { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .edge-call, .edge-call__icon, .edge-call__extra { transition: none; } }
 </style>
 </head>
 <body>
@@ -62,7 +93,7 @@
         <div class="nav__item"><a class="nav__link" href="index.html#visit">Visit</a></div>
       </nav>
       <div class="nav__actions">
-        <a class="btn btn--primary" href="index.html#booking">Inquire for a room</a>
+        <a class="btn btn--primary" href="tel:+918398967642">Book Now · 8398967642</a>
       </div>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -92,7 +123,7 @@
           <ul class="rows rows--spec">
             <li><span class="rows__name">Authorised Representative</span><span class="rows__value">Jivan Ramdas Nandghure</span></li>
             <li><span class="rows__name">Premises</span><span class="rows__value">Patel Samaj Road, Near T.V. Station, Dwarka 361335</span></li>
-            <li><span class="rows__name">Helpline &amp; WhatsApp</span><span class="rows__value"><a href="tel:+919201195596">+91 9201195596</a></span></li>
+            <li><span class="rows__name">Helpline &amp; WhatsApp</span><span class="rows__value"><a href="tel:+918398967642">+91 8398967642</a></span></li>
             <li><span class="rows__name">Email</span><span class="rows__value"><a href="mailto:umadwarka16@gmail.com">umadwarka16@gmail.com</a></span></li>
           </ul>
         </article>
@@ -110,7 +141,7 @@
 
         <article class="legal-section">
           <h2>4. Third-party tools &amp; trust inquiries</h2>
-          <p>External links such as WhatsApp and OpenStreetMap remain governed by their own privacy policies and availability. Official community trust representatives or legal inquiries may contact +91 9201195596 or umadwarka16@gmail.com.</p>
+          <p>External links such as WhatsApp and OpenStreetMap remain governed by their own privacy policies and availability. Official community trust representatives or legal inquiries may contact +91 8398967642 or umadwarka16@gmail.com.</p>
         </article>
       </div>
     </div>
@@ -140,7 +171,7 @@
       <div class="footer__col span-3">
         <h3>Desk</h3>
         <ul>
-          <li><a href="tel:+919201195596">+91 9201195596</a></li>
+          <li><a href="tel:+918398967642">+91 8398967642</a></li>
           <li><a href="mailto:umadwarka16@gmail.com">umadwarka16@gmail.com</a></li>
           <li><a href="credits.html">Photo credits</a></li>
         </ul>
@@ -151,6 +182,18 @@
     </div>
   </div>
 </footer>
+<div class="call-rail" data-edge-free aria-label="Direct call booking shortcuts">
+  <a class="edge-call edge-call--left" href="tel:+918398967642" aria-label="Call +91 8398967642 for room booking">
+    <span class="edge-call__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+    <span class="edge-call__body"><span class="edge-call__eyebrow">Call Desk</span><strong class="edge-call__num">8398967642</strong></span>
+    <span class="edge-call__extra" aria-hidden="true"> · Book Now</span>
+  </a>
+  <a class="edge-call edge-call--right" href="tel:+918398967642" aria-label="Book Now by calling +91 8398967642">
+    <span class="edge-call__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+    <span class="edge-call__body"><span class="edge-call__eyebrow">Book Now</span><strong class="edge-call__num">8398967642</strong></span>
+    <span class="edge-call__extra" aria-hidden="true"> · 24/7 Line</span>
+  </a>
+</div>
 <script type="module" src="assets/system.js"></script>
 </body>
 </html>

@@ -161,17 +161,41 @@
 }
 
 @media (max-width: 639px) {
+  #rooms .section-head--split {
+    gap: var(--s-3);
+    margin-bottom: var(--s-4);
+  }
   #rooms .tile__media {
-    --tile-ratio: 16 / 9;
+    --tile-ratio: 2.15;
+  }
+  #rooms .grid > .tile:nth-child(3) .tile__media {
+    --tile-ratio: 2.65;
   }
   #rooms .grid {
-    row-gap: var(--s-5);
+    row-gap: var(--s-3);
   }
   #rooms .tile {
-    gap: var(--s-3);
+    gap: var(--s-2);
   }
   #rooms .tile__facts {
-    margin-top: calc(-1 * var(--s-2));
+    margin-top: 0;
+  }
+  #rooms .tile__cta {
+    padding-top: 2px;
+  }
+  #rooms .tile__cta .btn {
+    height: 36px;
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  #rooms .tile__cta .btn__num {
+    display: none;
+  }
+  #rooms .group-hall-row {
+    margin-top: var(--s-2);
+  }
+  #rooms .group-hall-row > li {
+    padding-block: var(--s-2);
   }
   #dining .dining-photo {
     --pl-r: 1.4;
@@ -195,16 +219,22 @@
     --pl-r: 1.9;
   }
   #booking .grid {
-    row-gap: var(--s-5);
+    row-gap: var(--s-4);
+  }
+  #booking .stack-4 {
+    gap: var(--s-2);
   }
   #booking .form {
-    gap: var(--s-3);
+    gap: var(--s-2);
+  }
+  #booking .field :is(input, select) {
+    height: 42px;
   }
   #booking .field textarea {
-    min-height: 76px;
+    min-height: 60px;
   }
   #booking .booking-photo {
-    --pl-r: 1.85;
+    --pl-r: 2.1;
   }
 }
 
@@ -218,9 +248,228 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
   transform: scale(0.98);
 }
 
+#rooms .tile {
+  height: 100%;
+  min-width: 0;
+  grid-template-rows: auto auto auto 1fr auto;
+}
+#rooms .tile__cta {
+  padding-top: var(--s-1);
+}
+#rooms .tile__cta .btn {
+  width: 100%;
+  justify-content: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  #rooms .tile:hover .tile__media > img {
+    transform: scale(1.03);
+  }
+}
+
+/* Floating left and right call hover buttons */
+.call-rail {
+  position: fixed;
+  inset: auto 0 0 0;
+  pointer-events: none;
+  z-index: 45;
+}
+.edge-call {
+  pointer-events: auto;
+  position: fixed;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  text-decoration: none;
+  font-family: var(--font-text);
+  line-height: 1.15;
+  box-shadow: 0 10px 26px rgba(17, 34, 56, 0.22);
+  transition: transform 220ms var(--ease-ui), background-color 180ms var(--ease-ui), box-shadow 200ms var(--ease-ui), padding 200ms var(--ease-ui);
+}
+.edge-call--left {
+  background: var(--p-inv-bg);
+  color: var(--p-inv-ink);
+  border: 1px solid rgba(246, 243, 236, 0.24);
+}
+.edge-call--right {
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+  border: 1px solid rgba(246, 243, 236, 0.28);
+}
+@media (min-width: 1024px) {
+  .edge-call {
+    top: 62%;
+    bottom: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: auto;
+    max-width: 106px;
+    padding: 10px 11px;
+    transform: translateY(-50%);
+  }
+  .edge-call--left {
+    left: 0;
+    border-left: 0;
+    border-radius: 0 14px 14px 0;
+  }
+  .edge-call--right {
+    right: 0;
+    align-items: flex-end;
+    text-align: right;
+    border-right: 0;
+    border-radius: 14px 0 0 14px;
+  }
+  .edge-call:hover,
+  .edge-call:focus-visible {
+    max-width: 240px;
+    padding: 11px 16px;
+    transform: translateY(-50%) scale(1.02);
+  }
+}
+@media (max-width: 1023px) {
+  .edge-call {
+    bottom: 16px;
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+  .edge-call--left {
+    left: 16px;
+  }
+  .edge-call--right {
+    right: 16px;
+  }
+  .edge-call__extra {
+    display: none;
+  }
+}
+.edge-call__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.edge-call__icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(246, 243, 236, 0.16);
+  flex: none;
+  transition: transform 220ms var(--ease-ui), background-color 180ms var(--ease-ui);
+}
+.edge-call__eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+.edge-call__num {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.edge-call__extra {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: max-height 220ms var(--ease-ui), opacity 180ms var(--ease-ui);
+}
+@media (hover: hover) and (pointer: fine) {
+  .edge-call:hover,
+  .edge-call:focus-visible {
+    box-shadow: 0 14px 32px rgba(17, 34, 56, 0.28);
+  }
+  .edge-call--left:hover,
+  .edge-call--left:focus-visible {
+    background: #1e2f43;
+  }
+  .edge-call--right:hover,
+  .edge-call--right:focus-visible {
+    background: #6f4b0e;
+  }
+  .edge-call:hover .edge-call__icon,
+  .edge-call:focus-visible .edge-call__icon {
+    transform: scale(1.08) rotate(-8deg);
+    background: rgba(246, 243, 236, 0.24);
+  }
+  .edge-call:hover .edge-call__extra,
+  .edge-call:focus-visible .edge-call__extra {
+    max-height: 24px;
+    opacity: 0.95;
+  }
+}
+.edge-call:active {
+  transform: scale(0.97);
+}
+@media (min-width: 1024px) {
+  .edge-call:active {
+    transform: translateY(-50%) scale(0.97);
+  }
+}
+@media (max-width: 639px) {
+  #rooms .tile__cta .btn__num {
+    display: none;
+  }
+  .hero--place > .wrap {
+    padding-bottom: 58px;
+  }
+  .edge-call {
+    bottom: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: 14px;
+  }
+  .edge-call--left {
+    left: 10px;
+  }
+  .edge-call--right {
+    right: 10px;
+    align-items: flex-end;
+    text-align: right;
+  }
+  .edge-call__top {
+    gap: 5px;
+  }
+  .edge-call__icon {
+    width: 17px;
+    height: 17px;
+  }
+  .edge-call__icon svg {
+    width: 10px;
+    height: 10px;
+  }
+  .edge-call__eyebrow {
+    font-size: 9px;
+  }
+  .edge-call__num {
+    font-size: 12px;
+  }
+  body:has(.actionbar[data-bar="shown"]) .edge-call,
+  body:has(.actionbar[data-bar="always"]) .edge-call {
+    transform: translateY(-60px);
+  }
+  body:has(.actionbar[data-bar="shown"]) .edge-call:active,
+  body:has(.actionbar[data-bar="always"]) .edge-call:active {
+    transform: translateY(-60px) scale(0.97);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .type-moment a,
-  .btn {
+  .btn,
+  .edge-call,
+  .edge-call__icon,
+  .edge-call__extra {
     transition: none;
   }
 }
@@ -278,12 +527,12 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
             </div>
           </div>
         </div>
+        <div class="nav__item"><a class="nav__link" href="#visit">Visit</a></div>
         <div class="nav__item"><a class="nav__link" href="#dining">Bhojanalaya</a></div>
         <div class="nav__item"><a class="nav__link" href="#darshan">Darshan</a></div>
-        <div class="nav__item"><a class="nav__link" href="#visit">Visit</a></div>
       </nav>
       <div class="nav__actions">
-        <a class="btn btn--primary" href="#booking">Inquire for a room</a>
+        <a class="btn btn--primary" href="tel:+918398967642">Book Now · 8398967642</a>
       </div>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -309,10 +558,85 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
           <h1>Pilgrim stay at Kadva Patel Samaj, Dwarka</h1>
           <p class="hero__lead">Air-conditioned rooms, group halls, pure vegetarian Gujarati Bhojanalaya and lift access on Patel Samaj Road.</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="#booking">Inquire for a room</a>
+            <a class="btn btn--primary" href="tel:+918398967642">Book Now · Call 8398967642</a>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="rooms" aria-labelledby="rooms-heading">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <h2 id="rooms-heading">Rooms &amp; per-night tariffs</h2>
+          <p>Check-in 11:00 AM, check-out 10:00 AM. Original Government Photo ID is mandatory at arrival.</p>
+        </div>
+        <a class="btn btn--primary btn--sm" href="tel:+918398967642">Book Now · 8398967642</a>
+      </div>
+      <div class="grid">
+        <article class="tile span-4">
+          <div class="tile__media">
+            <img src="assets/img/photo-f104842288-960.jpg"
+                 srcset="assets/img/photo-f104842288-500.jpg 500w, assets/img/photo-f104842288-960.jpg 960w"
+                 sizes="(min-width: 1024px) 384px, (min-width: 640px) 30vw, 92vw"
+                 alt="AC two-bed guest room with crisp cotton bedding and natural window light"
+                 width="960" height="720" loading="lazy" decoding="async">
+          </div>
+          <div class="tile__head">
+            <h3>AC Room 2 Bed</h3>
+            <span class="tile__price">₹1,650 / night</span>
+          </div>
+          <p class="tile__facts">2 adults · Attached bath · Hot water</p>
+          <p>Double-bed AC room for couples and elders. Extra bed ₹300 to ₹500.</p>
+          <div class="tile__cta">
+            <a class="btn btn--primary btn--sm" href="tel:+918398967642" aria-label="Book AC Room 2 Bed now by calling +91 8398967642">Book Now<span class="btn__num"> · 8398967642</span></a>
+          </div>
+        </article>
+        <article class="tile span-4">
+          <div class="tile__media">
+            <img src="assets/img/photo-f203178233-960.jpg"
+                 srcset="assets/img/photo-f203178233-500.jpg 500w, assets/img/photo-f203178233-960.jpg 960w"
+                 sizes="(min-width: 1024px) 384px, (min-width: 640px) 30vw, 92vw"
+                 alt="Super Deluxe air-conditioned guest room with lounge chair and calm plastered walls"
+                 width="960" height="641" loading="lazy" decoding="async">
+          </div>
+          <div class="tile__head">
+            <h3>Best Room Super Deluxe</h3>
+            <span class="tile__price">₹2,050 / night</span>
+          </div>
+          <p class="tile__facts">Wider floor plan · Lift · Wi-Fi</p>
+          <p>Deluxe room with corner seating and upper-floor lift access.</p>
+          <div class="tile__cta">
+            <a class="btn btn--primary btn--sm" href="tel:+918398967642" aria-label="Book Best Room Super Deluxe now by calling +91 8398967642">Book Now<span class="btn__num"> · 8398967642</span></a>
+          </div>
+        </article>
+        <article class="tile span-4">
+          <div class="tile__media">
+            <img src="assets/img/photo-f202314595-960.jpg"
+                 srcset="assets/img/photo-f202314595-500.jpg 500w, assets/img/photo-f202314595-960.jpg 960w"
+                 sizes="(min-width: 1024px) 384px, (min-width: 640px) 30vw, 92vw"
+                 alt="Four-bed AC family accommodation arranged for pilgrim families"
+                 width="960" height="641" loading="lazy" decoding="async">
+          </div>
+          <div class="tile__head">
+            <h3>AC Room 4 Bed Family</h3>
+            <span class="tile__price">₹2,550 / night</span>
+          </div>
+          <p class="tile__facts">4 guests · Generator backup</p>
+          <p>Four-bed suite for joint families visiting Dwarkadhish Mandir.</p>
+          <div class="tile__cta">
+            <a class="btn btn--primary btn--sm" href="tel:+918398967642" aria-label="Book AC Room 4 Bed Family now by calling +91 8398967642">Book Now<span class="btn__num"> · 8398967642</span></a>
+          </div>
+        </article>
+      </div>
+      <ul class="rows group-hall-row">
+        <li>
+          <span class="rows__name">Group &amp; Satsang Hall Stay (10 to 100+ pilgrims)</span>
+          <span class="rows__value">On enquiry</span>
+          <p>Halls with mattresses and blankets for Yatra batches and Sangh groups. <a class="link" href="tel:+918398967642">Book Now · Call +91 8398967642</a></p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -339,7 +663,8 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
                 <dd>00:00 to 24:00</dd>
               </dl>
               <div class="stack-2" style="margin-top: var(--s-4); justify-items: start; display: grid;">
-                <a class="link" href="tel:+919201195596">+91 9201195596</a>
+                <a class="link" href="tel:+918398967642">+91 8398967642</a>
+                <a class="btn btn--primary btn--sm" href="tel:+918398967642">Call Now · 8398967642</a>
                 <p class="t-small">2.2 km from Dwarka Railway Station · 1.8 km from Bus Stand</p>
               </div>
             </div>
@@ -360,72 +685,6 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
     </div>
   </section>
 
-  <section class="section" id="rooms" aria-labelledby="rooms-heading">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <h2 id="rooms-heading">Rooms &amp; per-night tariffs</h2>
-          <p>Check-in 11:00 AM, check-out 10:00 AM. Original Government Photo ID is mandatory at arrival.</p>
-        </div>
-        <a class="link" href="#booking">Check room availability</a>
-      </div>
-      <div class="grid">
-        <a class="tile span-4" href="#booking">
-          <div class="tile__media">
-            <img src="assets/img/photo-f104842288-960.jpg"
-                 srcset="assets/img/photo-f104842288-500.jpg 500w, assets/img/photo-f104842288-960.jpg 960w"
-                 sizes="(min-width: 1024px) 384px, (min-width: 640px) 30vw, 92vw"
-                 alt="AC two-bed guest room with crisp cotton bedding and natural window light"
-                 width="960" height="720" loading="lazy" decoding="async">
-          </div>
-          <div class="tile__head">
-            <h3>AC Room 2 Bed</h3>
-            <span class="tile__price">₹1,650 / night</span>
-          </div>
-          <p class="tile__facts">2 adults · Attached bath · Hot water</p>
-          <p>Double-bed AC room for couples and elders. Extra bed ₹300 to ₹500.</p>
-        </a>
-        <a class="tile span-4" href="#booking">
-          <div class="tile__media">
-            <img src="assets/img/photo-f203178233-960.jpg"
-                 srcset="assets/img/photo-f203178233-500.jpg 500w, assets/img/photo-f203178233-960.jpg 960w"
-                 sizes="(min-width: 1024px) 384px, (min-width: 640px) 30vw, 92vw"
-                 alt="Super Deluxe air-conditioned guest room with lounge chair and calm plastered walls"
-                 width="960" height="641" loading="lazy" decoding="async">
-          </div>
-          <div class="tile__head">
-            <h3>Best Room Super Deluxe</h3>
-            <span class="tile__price">₹2,050 / night</span>
-          </div>
-          <p class="tile__facts">Wider floor plan · Lift · Wi-Fi</p>
-          <p>Deluxe room with corner seating and upper-floor lift access.</p>
-        </a>
-        <a class="tile span-4" href="#booking">
-          <div class="tile__media">
-            <img src="assets/img/photo-f202314595-960.jpg"
-                 srcset="assets/img/photo-f202314595-500.jpg 500w, assets/img/photo-f202314595-960.jpg 960w"
-                 sizes="(min-width: 1024px) 384px, (min-width: 640px) 30vw, 92vw"
-                 alt="Four-bed AC family accommodation arranged for pilgrim families"
-                 width="960" height="641" loading="lazy" decoding="async">
-          </div>
-          <div class="tile__head">
-            <h3>AC Room 4 Bed Family</h3>
-            <span class="tile__price">₹2,550 / night</span>
-          </div>
-          <p class="tile__facts">4 guests · Generator backup</p>
-          <p>Four-bed suite for joint families visiting Dwarkadhish Mandir.</p>
-        </a>
-      </div>
-      <ul class="rows group-hall-row">
-        <li>
-          <span class="rows__name">Group &amp; Satsang Hall Stay (10 to 100+ pilgrims)</span>
-          <span class="rows__value">On enquiry</span>
-          <p>Halls with mattresses and blankets for Yatra batches and Sangh groups.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
   <section class="section" id="dining" aria-labelledby="dining-heading">
     <div class="wrap">
       <div class="grid">
@@ -441,7 +700,7 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
             <li><span class="rows__name">Guarded parking &amp; backup</span><span class="rows__value">24/7 CCTV, hot water &amp; Wi-Fi</span></li>
           </ul>
           <div class="split-col__end">
-            <a class="link" href="#booking">Reserve rooms with group dining</a>
+            <a class="btn btn--primary btn--sm" href="tel:+918398967642">Book Now · Call 8398967642</a>
           </div>
         </div>
         <figure class="pl-photo pl-photo--end span-6 dining-photo">
@@ -576,7 +835,7 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
         <div class="split-col span-6">
           <div class="stack-4">
             <h2 id="booking-heading">Room &amp; group inquiry</h2>
-            <p>Send your dates to the Dwarka reception desk or reach us on WhatsApp. Desk team checks availability manually before confirming.</p>
+            <p>Call +91 8398967642 directly for instant desk confirmation, or send your dates below. Desk team verifies availability manually before confirming.</p>
           </div>
           <form class="form" action="mailto:umadwarka16@gmail.com" method="post" enctype="text/plain">
             <label class="field">
@@ -585,7 +844,7 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
             </label>
             <label class="field">
               Mobile or WhatsApp
-              <input type="tel" name="phone" required autocomplete="tel" placeholder="+91 98250 00000">
+              <input type="tel" name="phone" required autocomplete="tel" placeholder="+91 8398967642">
             </label>
             <label class="field">
               Check-in date
@@ -604,10 +863,10 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
               Dates, arrival &amp; requests
               <textarea name="notes" rows="2" placeholder="Number of nights, guests, senior lift request, extra mattress (₹300-500) or Bhojanalaya meals"></textarea>
             </label>
-            <p class="t-small muted field--full">Desk hours: 24/7 daily &middot; <a class="link" href="tel:+919201195596">+91 9201195596</a> &middot; <a class="link" href="mailto:umadwarka16@gmail.com">umadwarka16@gmail.com</a></p>
+            <p class="t-small muted field--full">Desk 24/7: <a class="link" href="tel:+918398967642">+91 8398967642</a> &middot; <a class="link" href="https://wa.me/918398967642?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20rooms%20at%20Kadva%20Patel%20Samaj%20Guest%20House%2C%20Dwarka." target="_blank" rel="noopener">WhatsApp</a> &middot; <a class="link" href="mailto:umadwarka16@gmail.com">umadwarka16@gmail.com</a></p>
             <div class="btn-row">
-              <button class="btn btn--primary" type="submit">Send inquiry by email</button>
-              <a class="btn btn--secondary" href="https://wa.me/919201195596?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20rooms%20at%20Kadva%20Patel%20Samaj%20Guest%20House%2C%20Dwarka." target="_blank" rel="noopener">Message on WhatsApp</a>
+              <a class="btn btn--primary" href="tel:+918398967642">Book Now · Call 8398967642</a>
+              <button class="btn btn--secondary" type="submit">Send inquiry by email</button>
             </div>
             <p class="form__status" data-form-status></p>
           </form>
@@ -631,7 +890,7 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
       <div class="section-head section-head--split">
         <h2>Direct Dwarka desk confirmation before you travel</h2>
         <div class="btn-row">
-          <a class="btn btn--primary" href="#booking">Inquire for a room</a>
+          <a class="btn btn--primary" href="tel:+918398967642">Book Now · Call 8398967642</a>
         </div>
       </div>
       <div class="close__media">
@@ -676,9 +935,9 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
         <div class="footer__col span-2">
           <h3>Desk</h3>
           <ul>
-            <li><a href="tel:+919201195596">+91 9201195596</a></li>
+            <li><a href="tel:+918398967642">+91 8398967642</a></li>
             <li><a href="mailto:umadwarka16@gmail.com">umadwarka16@gmail.com</a></li>
-            <li><a href="https://wa.me/919201195596" target="_blank" rel="noopener">WhatsApp Desk</a></li>
+            <li><a href="https://wa.me/918398967642" target="_blank" rel="noopener">WhatsApp Desk</a></li>
             <li><a href="https://www.openstreetmap.org/search?query=Patel+Samaj+Road+Dwarka+Gujarat" target="_blank" rel="noopener">OpenStreetMap</a></li>
           </ul>
         </div>
@@ -693,9 +952,28 @@ html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a
 </footer>
 
 <nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--secondary" href="#visit">Directions</a>
-  <a class="btn btn--primary" href="#booking">Inquire for a room</a>
+  <a class="btn btn--secondary" href="#rooms">Rooms</a>
+  <a class="btn btn--primary" href="tel:+918398967642">Book Now · 8398967642</a>
 </nav>
+
+<div class="call-rail" data-edge-free aria-label="Direct call booking shortcuts">
+  <a class="edge-call edge-call--left" href="tel:+918398967642" aria-label="Call +91 8398967642 for room booking">
+    <span class="edge-call__top">
+      <span class="edge-call__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span class="edge-call__eyebrow">Call Desk</span>
+    </span>
+    <strong class="edge-call__num">8398967642</strong>
+    <span class="edge-call__extra" aria-hidden="true">Direct Reception · Book Now</span>
+  </a>
+  <a class="edge-call edge-call--right" href="tel:+918398967642" aria-label="Book Now by calling +91 8398967642">
+    <span class="edge-call__top">
+      <span class="edge-call__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span class="edge-call__eyebrow">Book Now</span>
+    </span>
+    <strong class="edge-call__num">8398967642</strong>
+    <span class="edge-call__extra" aria-hidden="true">24/7 Room Desk</span>
+  </a>
+</div>
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
